@@ -1,0 +1,63 @@
+{
+  "model": "v4: XGBoost scorelines, 20 inputs",
+  "outcome_order": [
+    "0-3",
+    "1-3",
+    "2-3",
+    "3-2",
+    "3-1",
+    "3-0"
+  ],
+  "features": [
+    "r1",
+    "r2",
+    "gap",
+    "U",
+    "W1",
+    "W2",
+    "t1",
+    "t2",
+    "tgap",
+    "month",
+    "dsl1",
+    "dsl2",
+    "n12_1",
+    "n12_2",
+    "dsl_gap",
+    "tr1_1",
+    "tr1_2",
+    "tr1_gap",
+    "jrp1",
+    "jrp2"
+  ],
+  "params": {
+    "objective": "multi:softprob",
+    "num_class": 6,
+    "eta": 0.05,
+    "max_depth": 5,
+    "min_child_weight": 150,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "eval_metric": "mlogloss",
+    "verbosity": 0,
+    "seed": 1,
+    "nthread": -1
+  },
+  "symmetry": "predict = mean(P(x1), mirror(P(x2))) - see sqxgb.predict",
+  "inputs": "every input read from squash_model.csv columns (sqxgb.MODEL_INPUTS); no fitted constants",
+  "deployment": {
+    "file": "final_model_xgb.json",
+    "trees": 304,
+    "n_matches": 77419,
+    "first_match": "2025-12-01",
+    "last_match": "2026-11-28"
+  },
+  "train_only": {
+    "file": "train_only_model_xgb.json",
+    "trees": 294,
+    "n_matches": 57862,
+    "months": "2025-12..2026-08"
+  },
+  "fitted_at": "2026-12-13 21:45"
+}
